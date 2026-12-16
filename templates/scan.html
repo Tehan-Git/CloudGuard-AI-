@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block heading %}Start security scan{% endblock %}
+{% block content %}
+<div class="grid two"><section class="card"><h3>Choose scan mode</h3><form method="post">
+<label class="option"><input type="radio" name="mode" value="demo" checked><span><b>Demo mode</b><small>Uses sample findings. No AWS account or credentials required.</small></span></label>
+<label class="option"><input type="radio" name="mode" value="aws"><span><b>Live AWS scan</b><small>Reads selected AWS account configuration using your local AWS credentials.</small></span></label>
+<label for="region">AWS region</label><input id="region" name="region" value="us-east-1" placeholder="us-east-1">
+<div class="notice"><b>Safety:</b> Live scanning makes read-only API calls. Use a dedicated test account and read-only IAM permissions. This scanner does not automatically remediate resources.</div>
+<button class="button" type="submit">Run scan →</button></form></section>
+<section class="card"><h3>Checks included</h3><ul class="check-list"><li>S3 public access configuration</li><li>IAM wildcard inline allow policies</li><li>Security group public SSH / all traffic</li><li>Unencrypted EBS volumes</li><li>Publicly accessible RDS instances</li><li>CloudTrail presence and multi-region status</li></ul><p class="muted">Coverage is intentionally conservative and is not a complete AWS audit or compliance certification.</p></section></div>
+{% endblock %}

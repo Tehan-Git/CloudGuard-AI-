@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}CloudGuard AI{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head><body>
+<aside class="sidebar"><div class="brand">☁ CloudGuard <span>AI</span></div>
+<nav><a href="{{ url_for('index') }}">Overview</a><a href="{{ url_for('scan') }}">New scan</a><a href="{{ url_for('scans') }}">Scan history</a></nav>
+<div class="side-note">AWS Cloud Security<br><small>Misconfiguration Assessment</small></div></aside>
+<main class="main"><header><div><small>SECURITY POSTURE MANAGEMENT</small><h1>{% block heading %}Cloud Security Dashboard{% endblock %}</h1></div><span class="pill">● Local application</span></header>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{category}}">{{ message }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+<footer>CloudGuard AI · University Internship Project · Use only on AWS accounts you are authorized to assess.</footer>
+</main></body></html>

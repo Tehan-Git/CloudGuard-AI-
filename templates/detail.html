@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block heading %}Scan #{{scan.id}} results{% endblock %}
+{% block content %}
+<div class="metrics card"><div><b>{{scan.findings|length}}</b><small>Total findings</small></div>{% for sev,count in scan.counts.items() %}<div><b>{{count}}</b><small>{{sev}}</small></div>{% endfor %}</div>
+<div class="grid two"><section class="card"><h3>Scan information</h3><p><b>Time:</b> {{scan.created_at}}</p><p><b>Mode:</b> {{scan.mode}}</p><p><b>Region:</b> {{scan.region}}</p><p><b>Account:</b> {{scan.account}}</p><a class="button" href="{{url_for('report',scan_id=scan.id)}}">Download PDF report ↓</a></section>
+<section class="card"><h3>Resources discovered</h3><div class="resource-grid">{% for name,count in scan.resources.items() %}<div><b>{{count}}</b><small>{{name.replace('_',' ')}}</small></div>{% endfor %}</div></section></div>
+<section class="card"><div class="section-head"><div><h3>Security findings</h3><p>Review each finding and apply approved remediation.</p></div></div>
+{% if scan.findings %}{% for f in scan.findings %}<article class="finding"><div class="finding-top"><span class="severity {{f.severity|lower}}">{{f.severity}}</span><span class="rule">{{f.rule_id}}</span></div><h4>{{f.title}}</h4><p class="muted">{{f.resource_type}} · {{f.resource_id}}</p><p>{{f.description}}</p><div class="recommend"><b>Recommended action</b><p>{{f.recommendation}}</p></div></article>{% endfor %}{% else %}<p>No findings were returned by the configured checks. This does not prove the account is secure.</p>{% endif %}</section>
+{% endblock %}

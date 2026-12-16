@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block heading %}Scan history{% endblock %}
+{% block content %}<section class="card"><h3>Previous assessments</h3>
+{% if scans %}<div class="table-wrap"><table><thead><tr><th>ID</th><th>Date</th><th>Mode</th><th>Region</th><th>Findings</th><th></th></tr></thead><tbody>
+{% for s in scans %}<tr><td>#{{s.id}}</td><td>{{s.created_at[:19].replace('T',' ')}}</td><td>{{s.mode}}</td><td>{{s.region}}</td><td>{{s.findings|length}}</td><td><a href="{{url_for('scan_detail',scan_id=s.id)}}">Details →</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>No scan history yet.</p>{% endif %}</section>{% endblock %}

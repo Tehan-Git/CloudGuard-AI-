@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Overview - CloudGuard AI{% endblock %}
+{% block content %}
+<section class="hero"><div><div class="eyebrow">CLOUD SECURITY POSTURE</div><h2>Find misconfigurations<br>before attackers do.</h2><p>Assess AWS resources, prioritize risks and generate actionable security reports.</p><a class="button" href="{{ url_for('scan') }}">Start a security scan →</a></div><div class="hero-art">☁<br><span>SECURE YOUR CLOUD</span></div></section>
+<div class="grid three">
+<div class="card"><small>PLATFORM</small><h3>AWS</h3><p>Initial cloud provider integration</p></div>
+<div class="card"><small>DETECTION</small><h3>Rule-based</h3><p>Transparent, explainable checks</p></div>
+<div class="card"><small>REPORTING</small><h3>PDF</h3><p>Downloadable assessment results</p></div>
+</div>
+<section class="card"><div class="section-head"><div><h3>Latest scan</h3><p>Most recent assessment stored locally</p></div><a href="{{ url_for('scans') }}">View history →</a></div>
+{% if latest %}<div class="metrics"><div><b>{{ latest.findings|length }}</b><small>Findings</small></div>{% for sev,count in latest.counts.items() %}<div><b>{{ count }}</b><small>{{ sev }}</small></div>{% endfor %}</div><a class="button secondary" href="{{ url_for('scan_detail', scan_id=latest.id) }}">Open latest scan</a>
+{% else %}<p>No scans yet. Run a demo scan first to explore the dashboard.</p><a class="button" href="{{ url_for('scan') }}">Run first scan</a>{% endif %}</section>
+{% endblock %}
